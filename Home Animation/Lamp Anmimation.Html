@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lamp Animation</title>
+    <style>
+        body{
+            background-color: #ffffff;
+            height: 100vh;
+            width: 100vw;
+            padding: 0;
+            margin: 0;
+        }
+
+        .Main{
+            height: 100vh;
+            background-color: rgb(255, 255, 255);
+            width: 100vw;
+            padding: 0;
+            margin: 0;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            transition: 1s;
+        }
+
+        .MainLamp{
+            height: 300px;
+            width: 200px;
+            border-radius: 100px;
+            background: radial-gradient(circle,#ffffff,#ffff9b,#ffff00,#ffff00,#ffff00);
+            box-shadow: 0 0 10px 5px #ffff00;
+            margin: 0;
+        }
+
+        .SubLamp{
+            margin: 0;
+            margin-top: -10px;
+            height: 80px;
+            background-color: #ffff00;
+            width: 90px;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .LampEnd{
+            margin: 0;
+            margin-top: -70px;
+            height: 70px;
+            background-color: #808080;
+            width: 90px;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: auto;
+        }
+
+        .Details{
+            height: 30%;
+            width: 90px;
+            border-bottom: 5px solid #383838;
+            border-radius: 40px;
+        }
+
+        .Switch{
+            height: 25px;
+            margin: 10px;
+            width: 60px;
+            padding: 5px;
+            background-color: #1b1b1b;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .Button{
+            height: 15px;
+            width: 15px;
+            padding: 5px;
+            border-radius: 360px;
+            background-color: #808080;
+            border-radius: 10px;
+            transition: 0.5s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .Button:hover{
+            scale: 1.1;
+        }
+
+        .Switch:hover{
+            scale: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <div class="Main">
+            <div class="MainLamp"></div>
+            <div class="SubLamp"></div>
+            <div class="LampEnd">
+                <div class="Details"></div>
+                <div class="Details"></div>
+                <div class="Details"></div>
+            </div>
+            <div class="Switch">
+                <div class="Button"></div>
+            </div>
+        </div>
+    </center>
+
+    <script>
+        let SwitchBTN = document.querySelector('.Button');
+        let Switch = document.querySelector('.Switch');
+        let Body = document.querySelector('.Main');
+        let Lamp = document.querySelector('.MainLamp')
+        let LampEnd = document.querySelector('.SubLamp')
+        let LightNum = 0;
+
+        SwitchBTN.addEventListener('click', ()=>{
+            OpenCloseLight();
+        })
+
+        function OpenCloseLight() {
+            if (LightNum % 2 == 0) {
+                Body.style.backgroundColor = '#1b1b1b';
+                Switch.style.background = '#808080';
+                SwitchBTN.style.left = '35px';
+                SwitchBTN.style.background = '#1b1b1b';
+                Lamp.style.background = '#d3d3d3';
+                LampEnd.style.background = '#d3d3d3';
+                Lamp.style.boxShadow = 'none';
+            } else {
+                Body.style.backgroundColor = '#fff';
+                Lamp.style.background = 'radial-gradient(circle,#ffffff,#ffff9b,#ffff00,#ffff00,#ffff00)';
+                LampEnd.style.background = '#ffff00';
+                Lamp.style.boxShadow =' 0 0 10px 5px #ffff00';                
+                SwitchBTN.style.left = '0';
+                Switch.style.background = '#1b1b1b';
+                SwitchBTN.style.background = '#808080';
+            }
+            LightNum += 1;
+            }
+    </script>
+</body>
+</html>

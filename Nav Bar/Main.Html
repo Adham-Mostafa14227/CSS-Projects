@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigation Bar</title>
+
+  <!-- Font Awesome CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    body {
+      background-color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      background-color: #000;
+      padding: 15px 50px;
+      border-radius: 15px;
+      transition: background-color 0.5s ease;
+    }
+
+    nav a {
+      font-size: 3rem;
+      text-decoration: none;
+    }
+
+    i {
+      padding: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.5s ease;
+    }
+
+    i:hover {
+      transform: translateY(-40px);
+    }
+
+    /* Initial colors */
+    .instagram > i { color: #ff0050; background-color: #000; }
+    .youtube > i { color: #ff0000; background-color: #000; }
+    .facebook > i { color: #1877f2; background-color: #000; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a class="youtube"><i class="fa-brands fa-youtube"></i></a>
+    <a class="facebook"><i class="fa-brands fa-facebook"></i></a>
+  </nav>
+
+  <!-- JS Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
+
+  <script>
+    const jsConfetti = new JSConfetti();
+    const nav = document.querySelector('nav');
+
+    // Speech function for TikTok
+    function Talk(Word) {
+      const message = new SpeechSynthesisUtterance(Word);
+      message.lang = 'en-US';
+      message.volume = 1;
+      message.rate = 1;
+      message.pitch = 3;
+      speechSynthesis.speak(message);
+    }
+
+    const icons = {
+      instagram: { bg: '#ff0050', color: '#ff0050', confetti: ['#ff0050', '#fff'] },
+      youtube: { bg: '#ff0000', color: '#ff0000', confetti: ['#ff0000', '#fff'] },
+      facebook: { bg: '#1877f2', color: '#1877f2', confetti: ['#1877f2', '#fff'] }
+    };
+
+    Object.keys(icons).forEach(key => {
+      const el = document.querySelector(`.${key} i`);
+
+      // Hover effects
+      el.addEventListener('mouseenter', () => {
+        nav.style.backgroundColor = icons[key].bg;
+        el.style.backgroundColor = icons[key].bg;
+        Object.keys(icons).forEach(otherKey => {
+          const otherIcon = document.querySelector(`.${otherKey} i`);
+          if (otherKey !== key) {
+            otherIcon.style.backgroundColor = icons[key].bg;
+            otherIcon.style.color = '#fff';
+          } else {
+            otherIcon.style.color = '#fff';
+          }
+        });
+      });
+
+      el.addEventListener('mouseleave', () => {
+        nav.style.backgroundColor = '#000';
+        Object.keys(icons).forEach(otherKey => {
+          const otherIcon = document.querySelector(`.${otherKey} i`);
+          otherIcon.style.backgroundColor = '#000';
+          otherIcon.style.color = icons[otherKey].color;
+        });
+      });
+
+      // Click effects: confetti + TikTok speech
+      el.addEventListener('click', () => {
+        jsConfetti.addConfetti({
+          confettiColors: icons[key].confetti,
+          confettiNumber: 500
+        });
+
+        if(key === 'instagram') Talk('instagram');
+        if(key === 'youtube') Talk('youtube');
+        if(key === 'facebook') Talk('facebook');
+      });
+    });
+  </script>
+</body>
+</html>

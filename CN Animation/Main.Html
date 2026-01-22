@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CN</title>
+  <style>
+    body {
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue',
+        sans-serif;
+    }
+
+    .Logo > .Letters {
+      height: max-content;
+      width: max-content;
+      border: 5px solid #000000;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.8s ease;
+    }
+
+    .Logo > .Letters:hover {
+      transform: scale(1.1);
+    }
+
+    .Letters > .LetterC,
+    .Letters > .LetterN {
+      height: 40vmin;
+      width: 40vmin;
+      padding: 10vmin;
+      justify-content: center;
+      text-align: center;
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.6s ease;
+    }
+
+    .Letters > .LetterC {
+      background-color: black;
+      color: #fff;
+    }
+
+    .Letters > .LetterN {
+      background-color: white;
+      color: #000;
+    }
+
+    .LetterC > h1,
+    .LetterN > h1 {
+      font-size: 15rem;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .Logo > .Word {
+      margin-top: 30px;
+      height: 10vmin;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      padding: 5px 15px;
+      transform: scale(0);
+      background-color: #000;
+      color: #fff;
+      border-radius: 10px;
+      transition: transform 0.6s ease;
+    }
+
+    .Word > h1 {
+      font-size: 2rem;
+      margin: 0;
+    }
+
+    /* Word scaling animation */
+    @keyframes WordShow {
+      from {
+        transform: scale(0);
+      }
+      to {
+        transform: scale(1.2);
+      }
+    }
+
+    /* Logo rotation animation */
+    @keyframes Rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes Hide {
+        from{
+            opacity: 1;
+        }
+        to{
+            opacity: 0.9;
+        }
+        to{
+            opacity: 0.8;
+        }
+        to{
+            opacity: 0.7;
+        }
+        to{
+            opacity: 0.6;
+        }
+        to{
+            opacity: 0.5;
+        }
+        to{
+            opacity: 0.4;
+        }
+        to{
+            opacity: 0.3;
+        }
+        to{
+            opacity: 0.2;
+        }
+        to{
+            opacity: 0.1;
+        }
+        to{
+            opacity: 0;
+        }
+    }
+  </style>
+</head>
+<body>
+  <div class="Logo">
+    <div class="Letters">
+      <div class="LetterC"><h1>C</h1></div>
+      <div class="LetterN"><h1>N</h1></div>
+    </div>
+    <div class="Word"><h1>بالعربية</h1></div>
+  </div>
+
+  <script>
+    const LogoLetters = document.querySelector('.Logo > .Letters');
+    const Logo = document.querySelector('.Logo');
+    const Word = document.querySelector('.Logo > .Word');
+
+    LogoLetters.addEventListener('click', () => {
+      // Restart the word animation
+      Word.style.animation = 'none';
+      Word.offsetHeight; // trigger reflow
+      Word.style.animation = 'WordShow 1s ease forwards';
+
+      // Scale the letters a bit
+      LogoLetters.style.transform = 'scale(1.2)';
+
+      setInterval(() => {
+        Logo.style.animation = 'Hide 1s';
+      }, 1000);
+      setInterval(() => {
+        Logo.style.opacity = '0'
+      }, 2000);
+      setInterval(() => {
+        location.reload()
+      }, 3000);
+
+      // Rotate the logo once
+    });
+  </script>
+</body>
+</html>

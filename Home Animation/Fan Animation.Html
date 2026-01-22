@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Fan Speeds</title>
+    <style>
+        body {
+            background-color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .Fan {
+            position: relative;
+            display: inline-block;
+            padding: 10px;
+            border-radius: 20px;
+        }
+
+        .Main {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            transform-origin: center center; 
+        }
+
+        .FanRectangleTop,
+        .FanRectangleSide,
+        .FanRectangleBottom {
+            height: 150px;
+            width: 40px;
+            position: absolute;
+            background-color: #ff0000;
+        }
+
+        .FanRectangleTop {
+            top: -55px;
+            left: 80px;
+            border-top-right-radius: 10px;
+        }
+
+        .FanRectangleSide {
+            top: 70px;
+            left: 145px;
+            transform: Rotate(120deg);
+            border-top-right-radius: 10px;
+        }
+
+        .FanRectangleBottom {
+            top: 70px;
+            left: 5px;
+            transform: Rotate(240deg);
+            border-top-right-radius: 10px;
+        }
+
+        .MainCircle {
+            background-color: black;
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            position: absolute;
+            top: 70px;
+            left: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .SubCircle {
+            background-color: #ff0000;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 5px #ff0000;
+        }
+
+        @keyframes Rotate {
+            from {
+                transform: Rotate(0deg);
+            }
+            to {
+                transform: Rotate(360deg);
+            }
+        }
+
+        .Speed-1 {
+            animation: Rotate 1.25s linear infinite;
+        }
+        .Speed-2 {
+            animation: Rotate 1s linear infinite;
+        }
+        .Speed-3 {
+            animation: Rotate 0.75s linear infinite;
+        }
+
+        .Speed-4 {
+            animation: Rotate 0.50s linear infinite;
+        }
+        .Speed-5 {
+            animation: Rotate 0.25s linear infinite;
+        }
+
+        .Buttons > button{
+            height: max-content;
+            width: max-content;
+            padding: 5px;
+            margin: 10px;
+            font-size: 1.2rem;
+            font-weight: bolder;
+            padding-left: 15px;
+            padding-right: 15px;
+            background-color: var(--BGColor);
+            color: var(--Color);
+            border: 2px solid var(--Color);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background-color: var(--Color);
+            color: var(--BGColor);
+            scale: 1.1;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <div class="Fan">
+            <div class="Main">
+                <div class="FanRectangleTop"></div>
+                <div class="FanRectangleSide"></div>
+                <div class="FanRectangleBottom"></div>
+                <div class="MainCircle">
+                    <div class="SubCircle"></div>
+                </div>
+            </div>
+        </div>
+        <div class="Buttons" style="margin-top: 50px;">
+            <button style="--BGColor:#008000;--Color:#000000;" data-speed="Speed-1" class="Speed-Btn">1</button>
+            <button style="--BGColor:#ffa500;--Color:#000;" data-speed="Speed-2" class="Speed-Btn">2</button>
+            <button style="--BGColor:#ff0000;--Color:#000000;" data-speed="Speed-3" class="Speed-Btn">3</button>
+            <button style="--BGColor:#005e3e;--Color:#000000;" data-speed="Speed-4" class="Speed-Btn">4</button>
+            <button style="--BGColor:#ff7300;--Color:#000000;" data-speed="Speed-5" class="Speed-Btn">5</button>
+            <button style="--BGColor:#000000;--Color:#ff0000;" id="StopBtn">STOP</button>
+        </div>
+    </center>
+    <script>
+        const Fan = document.querySelector('.Main'); 
+        const SpeedBtns = document.querySelectorAll('.Speed-Btn');
+        const StopBtn = document.getElementById('StopBtn');
+        const speedClasses = ['Speed-1', 'Speed-2', 'Speed-3', 'Speed-4', 'Speed-5'];
+
+        function stopFan() {
+            speedClasses.forEach(className => {
+                Fan.classList.remove(className);
+            });
+        }
+
+        SpeedBtns.forEach(button => {
+            button.addEventListener('click', () => {
+                stopFan(); 
+                
+                const newSpeedClass = button.getAttribute('data-speed');
+                
+                Fan.classList.add(newSpeedClass);
+            });
+        });
+
+        StopBtn.addEventListener('click', () => {
+            stopFan();
+        });
+    </script>
+</body>
+</html>
